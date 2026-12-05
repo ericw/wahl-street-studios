@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wahl Street Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a network control room — confident, busy, precise; every number earns its place.
+   IDEA: the master control wall of a broadcast network, with a programming slate and a pitch corkboard.
+   PICTURE: a wall of live monitors, one per show, tally lights on, Nell players mounted in each screen.
+   COLOUR and TYPE: Nell broadcast red #b20000 leads in full bands, white/near-black grounds, gold only for "greenlit". Big Shoulders Display + Inter.
+   LAYOUT: masthead, control wall, KPI rail, slate table, show desk, pitch board, Studio 101, vault. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0909);--panel:light-dark(#f6f1f1,#1a1112);--line:light-dark(#e6dada,#33231f);--ink:light-dark(#170d0e,#f5eeee);--mute:light-dark(#6d5d5e,#b9a8a8);--red:#b20000;--deep:light-dark(#5a0000,#2a0505);--gold:#f2b705;--ok:light-dark(#0d7a5f,#4fd1a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800}h3{font-size:24px;font-weight:800}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:8px 0 0}.sim{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nell{border:0;background:transparent;color-scheme:normal;flex:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
+.mast .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo b{font:900 26px/1 "Big Shoulders Display",sans-serif;letter-spacing:.01em}
+.mast nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.mast nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.mast nav a:hover{background:rgba(0,0,0,.2)}
+.clock{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:760px){.mast nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.mast nav a{flex:none}}
+</style>
+<header class="mast"><div class="in">
+  <a class="logo" href="#top" aria-label="Wahl Street Studios home">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="8" fill="#fff"/><path d="M7 11h4l3 13 4-13h2l4 13 3-13h4l-5 17h-4l-3-10-3 10h-4z" fill="#b20000"/><rect x="7" y="30" width="24" height="2.5" fill="#b20000"/></svg>
+    <b>Wahl Street Studios</b>
+  </a>
+  <span class="clock"><span class="dot"></span><span id="clock">Master control</span></span>
+  <nav aria-label="Sections">
+    <a href="#control">Control wall</a><a href="#slate">Slate</a><a href="#desk">Show desk</a><a href="#pitch">Pitch board</a><a href="#studio101">Studio 101</a><a href="#vault">Vault</a>
+  </nav>
+</div></header>
+
+<style>
+#control{background:var(--deep);color:#fff;background-image:radial-gradient(1200px 400px at 70% -10%,rgba(178,0,0,.55),transparent 70%)}
+#control h1{font-size:clamp(40px,6vw,72px);font-weight:900}
+#control .lede{color:#f0d6d6}
+.hero-top{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:22px}
+.flag{font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px;background:#0b0606;border-radius:18px;box-shadow:inset 0 0 0 1px #3a1a1a,0 30px 60px -30px #000}
+.mon{position:relative;background:linear-gradient(160deg,#1d1213,#0f0909);border-radius:10px;border:1px solid #3b2222;padding:12px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;min-height:120px;cursor:pointer;transition:transform .15s}
+.mon:hover{transform:translateY(-2px);border-color:#b20000}
+.mon .tally{position:absolute;top:8px;right:10px;font-size:11px;font-weight:700;display:flex;gap:6px;align-items:center;color:#ff8a8a}
+.mon .tally i{width:8px;height:8px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 10px #ff2a2a}
+.mon .tally.off{color:#9b8b8b}.mon .tally.off i{background:#5d4a4a;box-shadow:none}
+.mon h4{margin:0 0 4px;font:800 19px/1.05 "Big Shoulders Display",sans-serif;color:#fff}
+.mon .meta{font-size:13px;color:#c9b3b3}
+.mon .live{font-variant-numeric:tabular-nums;font-weight:700;color:#fff;font-size:15px}
+.eq{display:flex;gap:2px;align-items:end;height:16px;margin-top:6px}.eq span{width:3px;background:#b20000;animation:eq 1s infinite ease-in-out}
+@keyframes eq{0%,100%{height:3px}50%{height:16px}}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.kpi{padding:16px 16px 4px 0}.kpi b{display:block;font:800 clamp(30px,3.4vw,44px)/1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:#f0d6d6}.kpi em{font-style:normal;font-size:13px;color:#8ff0c8;display:block}
+@media(max-width:1000px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.wall{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="control" class="band"><div class="wrap" id="top">
+  <div class="hero-top">
+    <div>
+      <h1>Network control: 18 shows on the slate tonight</h1>
+      <p class="lede">The control wall is the first thing a network exec looks at each morning: what's live, what's drawing listeners, and what's slipping. Click any monitor to open that show on the desk below.</p>
+    </div>
+    <span class="flag">Shows, hosts and episode counts are real Nell data · audience numbers are simulated</span>
+  </div>
+  <div class="wall" id="wall"></div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<style>
+#slate .bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:999px;font-size:14px;font-weight:600;min-height:44px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.search{flex:1 1 220px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 16px;font-size:16px;min-height:44px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 8px;border-bottom:2px solid var(--ink)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt{font-weight:700;cursor:pointer}.tt:hover{color:var(--red)}
+.stage{font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap;display:inline-block}
+.s-Franchise{background:var(--gold);color:#2a1d00}.s-Series{background:var(--red);color:#fff}.s-Pilot{background:var(--panel);border:1px solid var(--line)}.s-Paused{background:transparent;border:1px dashed var(--mute);color:var(--mute)}
+.trend.up{color:var(--ok)}.trend.dn{color:var(--red)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="slate" class="band"><div class="wrap">
+  <h2>The slate: Worst of Everything is the network's biggest library</h2>
+  <p class="lede">A network's "slate" is its programming lineup. Each show sits at a stage of its life: a one-off <b>pilot</b>, a running <b>series</b>, a <b>franchise</b> big enough to spin off, or <b>paused</b>. Stages here are set from real episode counts and schedules.</p>
+  <div class="bar" role="group" aria-label="Filter by stage">
+    <input class="search" id="q" type="search" placeholder="Search shows or hosts" aria-label="Search shows or hosts">
+    <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="Franchise" aria-pressed="false">Franchise</button><button class="chip" data-f="Series" aria-pressed="false">Series</button><button class="chip" data-f="Pilot" aria-pressed="false">Pilot</button><button class="chip" data-f="Paused" aria-pressed="false">Paused</button>
+  </div>
+  <table class="stack"><thead><tr><th>Player</th><th>Show</th><th>Desk</th><th>Stage</th><th>Cadence</th><th class="n">Episodes</th><th class="n">Weekly listens*</th><th class="n">vs last wk*</th><th>8-week trend*</th></tr></thead><tbody id="slateBody"></tbody></table>
+  <p class="sim">* Simulated, to show what a live feed would look like.</p>
+</div></section>
+
+<style>
+#desk{background:var(--panel)}
+.desk-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.desk-head select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:16px;min-height:44px;max-width:100%}
+.dg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:22px;margin-bottom:12px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:900px){.c4,.c5,.c7,.c8{grid-column:span 12}}
+.nowp{display:flex;gap:16px;align-items:center}
+.nowp p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.big{font:800 52px/1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.row .tr{height:12px;background:var(--panel);border-radius:6px;overflow:hidden}.row .tr i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .6s}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mini b{display:block;font:800 30px/1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}.mini span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-head{grid-template-columns:minmax(0,1fr)}}
+.eps{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
+.eps li{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.eps b{display:block;font-size:15px}.eps small{color:var(--mute);font-size:13px}
+.eps .d{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);white-space:nowrap}
+.blurb{font-size:15px;color:var(--mute);margin:0}
+</style>
+<section id="desk" class="band"><div class="wrap">
+  <div class="desk-head">
+    <div>
+      <h2 id="deskTitle">Show desk</h2>
+      <p class="lede">Each show gets a desk: the showrunner's view of where the audience comes from, who they are, and where they drop off. The cards below are simulated live stats.</p>
+    </div>
+    <label><span class="sim">Show</span><br><select id="pick" aria-label="Choose a show"></select></label>
+  </div>
+  <div class="dg">
+    <div class="card c5"><h3>Now playing</h3><div class="nowp" id="nowp"></div><div class="minis" id="minis" style="margin-top:18px"></div></div>
+    <div class="card c7"><h3>Listeners in the last 24 hours</h3><div class="fig" id="liveFig" style="min-height:240px"><svg id="liveSvg" role="img" aria-label="Listener curve over 24 hours"></svg></div></div>
+    <div class="card c4"><h3>Where listens come from</h3><div id="chan"></div></div>
+    <div class="card c4"><h3>Audience by age</h3><div id="age"></div></div>
+    <div class="card c4"><h3>Top markets and devices</h3><div id="geo"></div></div>
+    <div class="card c8"><h3>Retention: share still listening, by minute</h3><div class="fig" style="min-height:240px"><svg id="retSvg" role="img" aria-label="Retention curve"></svg></div><p class="blurb" id="retNote"></p></div>
+    <div class="card c4"><h3>About the show</h3><p class="blurb" id="about"></p><p class="sim" id="aboutMeta"></p></div>
+    <div class="card c12"><h3 id="epsTitle">Episodes</h3><ul class="eps" id="eps"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.col{background:var(--panel);border-radius:14px;padding:12px;min-height:200px}
+.col h3{font-size:20px;display:flex;justify-content:space-between;margin:4px 4px 10px}
+.col h3 small{font:600 13px Inter,sans-serif;color:var(--mute)}
+.pc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 2px 0 var(--line)}
+.pc b{display:block;font-size:15px}.pc p{margin:6px 0;font-size:14px;color:var(--mute)}
+.pc .tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.pc .tags span{background:var(--panel);padding:3px 8px;border-radius:999px}
+.pc .mv{display:flex;gap:6px;margin-top:8px}.pc .mv button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;min-width:44px;font-size:13px;font-weight:600}
+.col.greenlit{background:color-mix(in srgb,var(--gold) 22%,var(--panel))}
+.newp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:10px;margin-top:18px}
+.newp input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:16px;min-height:44px}
+.newp button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:700;min-height:44px}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.board,.newp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pitch" class="band"><div class="wrap">
+  <h2>Pitch board: eight ideas, one greenlit</h2>
+  <p class="lede">Development runs on pitches: a one-line logline, a few comparable shows ("comps"), and the audience it's for. Ideas move left to right as they earn budget. These are suggested ideas built from what's already working on the slate; move them or add your own (saved in this browser).</p>
+  <form class="newp" id="newp"><input id="np1" placeholder="Working title" aria-label="Working title" required><input id="np2" placeholder="Logline: the show in one sentence" aria-label="Logline" required><button>Pitch it</button></form>
+  <div class="board" id="board"></div>
+</div></section>
+
+<style>
+#studio101{background:var(--red);color:#fff}
+#studio101 .lede{color:#ffe1e1}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:26px 0}
+.st{position:relative;padding:16px 14px 16px 18px;background:rgba(0,0,0,.22);border-right:2px solid var(--red)}
+.st:first-child{border-radius:12px 0 0 12px}.st:last-child{border-radius:0 12px 12px 0;border-right:0}
+.st b{font:800 22px/1 "Big Shoulders Display",sans-serif;display:block}.st .k{font:800 40px/1 "Big Shoulders Display",sans-serif;color:var(--gold)}
+.st p{margin:6px 0 0;font-size:13px;color:#ffe1e1}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.role{background:#fff;color:#170d0e;border-radius:12px;padding:14px}.role b{font:800 20px/1.1 "Big Shoulders Display",sans-serif;display:block;margin-bottom:4px}.role p{margin:0;font-size:14px;color:#5d4b4c}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:26px}
+.gl dt{font-weight:700}.gl dd{margin:2px 0 0;color:#ffe1e1;font-size:14px}
+@media(max-width:900px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.st{border-radius:0!important;border-bottom:2px solid var(--red)}.roles,.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pipe,.roles,.gl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="studio101" class="band"><div class="wrap">
+  <h2>Studio 101: how a media house actually runs</h2>
+  <p class="lede">A studio is a factory for bets. Lots of ideas go in, few become series, and the rare hit becomes a franchise that pays for everything else. The numbers under each stage are this network's real shows sitting there today.</p>
+  <div class="pipe" id="pipe"></div>
+  <h3 style="margin:10px 0 14px">Who does what</h3>
+  <div class="roles">
+    <div class="role"><b>Network exec</b><p>Owns the slate and the budget. Decides what gets renewed or cancelled from the control wall numbers.</p></div>
+    <div class="role"><b>Development</b><p>Runs the pitch board. Turns loose ideas into a format, a host pairing and a pilot.</p></div>
+    <div class="role"><b>Showrunner</b><p>Runs one show day to day: episode topics, tone, quality. On Nell, the prompt and the hosts.</p></div>
+    <div class="role"><b>Programming</b><p>Schedules what airs when. Daily 8am drops, evergreen backfill, and when to rest a show.</p></div>
+    <div class="role"><b>Audience research</b><p>Reads retention and demos. Tells the showrunner where people drop off and why.</p></div>
+    <div class="role"><b>Distribution</b><p>Gets shows everywhere: app, embeds on partner sites, podcast feeds, video clips.</p></div>
+    <div class="role"><b>Brand partnerships</b><p>Sells sponsorships to brands that fit the audience. Demos make this work possible.</p></div>
+    <div class="role"><b>IP and franchise</b><p>Spots shows that can spin off: new formats, live events, books, kids' versions.</p></div>
+  </div>
+  <dl class="gl">
+    <div><dt>Reach</dt><dd>Unique people who played at least one episode this week.</dd></div>
+    <div><dt>Completion rate</dt><dd>Share of starts that reach the end. The single best quality signal.</dd></div>
+    <div><dt>Follow-through</dt><dd>Share of listeners who play the next episode within 7 days. Shows if a series has pull.</dd></div>
+    <div><dt>Share of ear</dt><dd>A show's share of all listening minutes on the network.</dd></div>
+    <div><dt>Renewal</dt><dd>The decision to order more episodes, usually on completion and follow-through, not raw plays.</dd></div>
+    <div><dt>Comps</dt><dd>Comparable existing shows used to explain a pitch: "Jaws meets Freakonomics".</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.vault{columns:3 260px;column-gap:28px;margin-top:20px}
+.vault div{break-inside:avoid;margin-bottom:22px}
+.vault h3{font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.vault a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.vault a:hover{color:var(--red)}
+details{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:14px}
+details textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px;font:13px/1.4 ui-monospace,monospace}
+details button{margin-top:8px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px}
+footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section id="vault" class="band"><div class="wrap">
+  <h2>The vault: 70+ more shows waiting for a slot</h2>
+  <p class="lede">Every studio has a back catalog. These are other shows already made on Nell, grouped by desk. Any of them can be promoted to the slate, which is where it gets a player on the control wall.</p>
+  <div class="vault" id="vaultList"></div>
+  <details><summary><b>Plug in real stats</b></summary>
+    <p class="sim">Paste JSON for one show to replace its simulated numbers, e.g. {"id":"f00b8163-f035-4f9f-a244-388fdf14d5ea","weekly":12400,"completion":71}</p>
+    <textarea id="paste" aria-label="Paste stats JSON"></textarea><button id="applyPaste" type="button">Apply</button> <span class="sim" id="pasteMsg"></span>
+  </details>
+</div></section>
+<footer>Wahl Street Studios · a mock network dashboard for Nell shows. Players use the Nell embed (mcp.nell.ai/embed). Show metadata is from the Nell library on 4 Dec 2026; all audience figures are simulated.</footer>
+
+<script>
+{
+const EMB=id=>`<iframe class="nell" src="https://mcp.nell.ai/embed/episode/${id}?variant=button&amp;color=b20000" title="Play on Nell" width="80" height="80" loading="lazy" allow="autoplay; clipboard-write" referrerpolicy="no-referrer"></iframe>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N='https://nell.ai/eric/';
+// Real Nell data: show id, title, desk, hosts, episodes, cadence, featured episode
+const S=[
+{id:'f00b8163-f035-4f9f-a244-388fdf14d5ea',t:'How a Scene Works',p:'how-a-scene-works',desk:'Film & Screen',h:'Imran Sayeed, Rohan Banerjee',n:15,cad:'Daily',pub:0,ep:'d9b9da65-b45b-4d8e-8011-25a2c11cdf6d',et:'How Arrival Makes the Future Feel Like Memory',d:'One famous film scene per episode, taken apart shot by shot: editing, sound and camera, and why it works on you.',
+ eps:[['d9b9da65-b45b-4d8e-8011-25a2c11cdf6d','How Arrival Makes the Future Feel Like Memory','Dec 4'],['7307b428-05e9-4b29-ae3f-17436185fb79','When a Refrigerator Sounds Like a Threat','Nov 27',583],['ae58bfc0-34ed-48d5-aea1-4c8f08279554','How Jaws Makes Beach Tilt','Nov 26',583],['19853579-8a4f-47f6-99f8-e8ee8f9b7935','How The Matrix Bends Time','Nov 25',570],['29cb070d-e3e2-409a-8908-dde15bf0352c','How 2001 Makes a Cut Leap','Nov 24',625],['31e1f2e6-1804-4a50-acf3-67800a8cd688','When Blow Out Finds Proof','Nov 22',493],['2edbf5a6-013e-49d6-b040-468f0938750f','The Same Stairs, a Different Feeling','Nov 21',517],['e12600d8-4320-489a-a0d6-2e92751ef3ed','PlayTime Turns Breakdown Into Party','Nov 20',609],['08980bd0-be29-4e2e-8cd0-b3f5268d4643','How The Conversation Eavesdrops','Nov 19',509],['ac302280-9205-483d-9dd4-e383b51829f9','How Don’t Look Now Makes Red Feel Dangerous','Nov 19',575]]},
+{id:'fdb1620e-e9e2-4afd-b141-7720fd174762',t:'The Worst of Everything',p:'the-worst-of-everything',desk:'Comedy & Debate',h:'Bill Davis, Donny Hayes, Rashad Coleman',n:82,cad:'Paused',pub:0,ep:'480377cc-9a53-4f11-abfe-d9b6266eab5b',et:'The Worst Symphony Ever Written',d:'Experts fiercely debate and crown the worst of everything, from orchestras and hotels to philosophers.',
+ eps:[['480377cc-9a53-4f11-abfe-d9b6266eab5b','The Worst Symphony Ever Written','Aug 8',330],['7a64a128-8c4c-4547-a9c5-df2aadc705ac','When Hotels Hit Rock Bottom','Aug 8',423],['035e228b-e3fc-433c-8b46-6644a281c53b','Philosophy’s Greatest Intellectual Disasters','Aug 8',423],['9bfd67c8-cece-400f-a8d4-58f828e523d5','When Geniuses Make Garbage','Aug 8',359],['939e2461-05cb-4fa8-bf6d-1fdf2f4ee691','Michelin’s Worst Mistakes','Aug 8',421],['c0f2da32-b01a-4482-97f8-5785d6d7a439','The Worst Athletes at Their Peak','Aug 10',395]]},
+{id:'db94bdfd-611c-41fb-9fc5-f9dba0077ac6',t:'Around the World in a Coffee Cup',p:'around-the-world-in-a-coffee-cup',desk:'Places & Food',h:'Susan Reed',n:45,cad:'Paused',pub:0,ep:'a3baa2bb-27e6-40b3-a469-b6e8c0c9f354',et:'The Kissaten Way: Tokyo’s Ceremonial Coffee Masters',d:'Standout coffee spots around the globe and what makes each worth seeking out.',
+ eps:[['a3baa2bb-27e6-40b3-a469-b6e8c0c9f354','The Kissaten Way: Tokyo’s Ceremonial Coffee Masters','Oct 2',539],['0a956971-49ac-47d7-b6b9-1c34d03514f9','The Café Wars of Buenos Aires','Oct 4',625],['950c5f84-e72e-4f9c-8064-c3ea05ee3272','The Tart That Built Lisbon','Oct 3',588],['7f642bd6-b697-43f1-9a3c-aea6bc30c463','The Hammam and the Cup: Istanbul','Sep 30',599],['c7f458e5-7419-4337-9953-ceccb9575bd8','The Nordic Way: Copenhagen','Oct 1',571],['8ebf290f-f377-5485-81ae-6cbdae3ef545','The City in Your Cup','Sep 26',635]]},
+{id:'b1b5cb26-bef5-4d75-a344-f02a4f9fc45c',t:'Kiteboarding Beyond the Crowds',p:'kiteboarding-beyond-the-crowds',desk:'Places & Food',h:'Marcus Delgado, Mike Voss',n:44,cad:'Paused',pub:0,ep:'9d855195-1915-59e6-95db-d6a4a9c85d15',et:'Uncharted or Just Unlisted?',d:'Two hosts test whether little-known kite spots are real discoveries or just under-documented.',
+ eps:[['9d855195-1915-59e6-95db-d6a4a9c85d15','Uncharted or Just Unlisted?','Sep 25',532],['df4cea13-df11-40c9-96a0-829c934682d4','Verification Before Discovery','Sep 26',475],['c42a262c-bd37-453f-a2b8-7af0496b9f77','Reading the Wind Silence','Sep 27',591],['2b5109d9-4d23-4b97-a999-ab528a82ea6f','Tide and Surge: The Oceanographic Edge Cases','Oct 1',512],['177562c3-3d46-498b-9db9-1bb65615a0ff','The Money Barrier','Oct 5',539]]},
+{id:'13b02ca2-49ed-55d4-815b-40cb93d9306c',t:'Media Theory, One Idea at a Time',p:'media-theory-one-idea-at-a-time',desk:'Ideas',h:'Naomi Hale, Milena Reyes',n:35,cad:'Daily 8am',pub:1,ep:'8010e3e5-5d9f-401c-8b9d-50a6ed4fdc0c',et:'Relational Artifacts: When Machines Become Our Companions',d:'Each episode unpacks one media theory concept and what it helps us understand about media.'},
+{id:'e8ecc799-2a94-53e6-9191-85d4d2d49ea2',t:'The People Who Changed Electronic Music',p:'the-people-who-changed-electronic-music',desk:'Music',h:'Marcus Delgado',n:25,cad:'Paused',pub:0,ep:'4477962b-9504-4873-9dd8-35b07dd6941f',et:'Wendy Carlos and the Classical Synthesizer',d:'One musician per episode, from Ben Böhmer back to electronic music’s earliest roots.',
+ eps:[['4477962b-9504-4873-9dd8-35b07dd6941f','Wendy Carlos and the Classical Synthesizer','Oct 26',508],['bcc1245f-b20e-4746-a4df-7cf42fda3e96','Juan Atkins and the Birth of Techno','Oct 27',763],['f11630f7-f622-460e-8b76-2bc6e6a51a55','Karlheinz Stockhausen’s Four Walls of Sound','Oct 25',480],['a4a3fefe-d9a6-49cd-8014-47ffb3e44a0e','Aphex Twin and the Rise of IDM','Oct 24',762],['25c96b4d-20cd-4dc9-9a3f-ac05e3ff40fe','Synth-Driven Disco and Its Legacy','Oct 22',627],['2cf4727d-2107-56d1-9472-915de0066b43','From Böhmer to Kraftwerk','Oct 15',709]]},
+{id:'64db7737-4233-5f3e-bbdd-5b98f13214ce',t:'The Daily Techmeme Brief',p:'the-daily-techmeme-brief-2',desk:'News & Tech',h:'Rohan Banerjee, Alex Hartwell',n:24,cad:'Daily 8am',pub:1,ep:'83c1c325-f1a9-473e-a2d6-951cbdf76354',et:'Where EVs Get Their Next Charge',d:'The day’s technology stories selected by Techmeme, with concise context.'},
+{id:'22aede9c-c663-4091-bb57-d31cb3c5bdd5',t:'Dragonfire Good News',p:'dragonfire-good-news-the-boreal-peatland-restorers',desk:'Kids',h:'Piper Bracken',n:20,cad:'Paused',pub:0,ep:'b327fc4e-7fee-4a13-9c6c-f083d3ecd6b3',et:'The Turtle Guardians',d:'A little dragon explains encouraging world news for kids.',
+ eps:[['b327fc4e-7fee-4a13-9c6c-f083d3ecd6b3','The Turtle Guardians','Oct 25',580],['2716710a-9465-43ca-94e3-222d77e06641','The Children of the Forest','Oct 24',589],['3a6ccea0-9652-47f7-8001-d3441991ea36','The Butterfly Highway','Oct 28',563],['35ddd388-9c6b-4176-a9e3-8e0da0c2ca3b','The Mangrove Guardians','Oct 29',581],['2ce64090-711d-43df-b1dc-aa1ad0eee80b','The Kelp Forest Keepers','Oct 31',573]]},
+{id:'9694421b-0aed-43a8-96ba-4aff347c5a0d',t:'Nell Research Signal',p:'nell-research-signal',desk:'News & Tech',h:'Rohan Banerjee, Natalie Cheng',n:17,cad:'Daily',pub:0,ep:'074956b8-6c69-469f-a62b-ea84e4625636',et:'Change the Shot, Keep the Scene',d:'Two AI researchers dissect new benchmarks and papers on voice, audio and video models.'},
+{id:'7c75fa38-08d7-50f7-9a66-1905f22f5653',t:'The Great Art Debate',p:'the-great-art-debate',desk:'Ideas',h:'Imran Sayeed, Naomi Hale',n:16,cad:'Paused',pub:0,ep:'6c5cfb3f-43cc-42e7-9d6e-7681c1feaa4e',et:'Starry Night: Madness and Mastery',d:'Arts professors debate one great work of art per episode.',
+ eps:[['6c5cfb3f-43cc-42e7-9d6e-7681c1feaa4e','Starry Night: Madness and Mastery','Oct 28',651],['c447cf5d-d4e0-5cd3-bc70-19c5d93dffd0','Mona Lisa: First Great Art Unveiled','Oct 27',596],['e4e57465-234e-4de2-880b-a5adcd48527a','The Calling of Saint Matthew','Oct 29',562],['29cfd45b-30f6-45d9-82c7-96b90597dc78','Girl with a Pearl Earring','Oct 31',623],['0541ed36-0d4f-45d9-865b-ea71974bdcc2','Saturn Devouring His Son','Nov 3',657],['f94b509a-687f-4c9a-80cd-39e2fd61e5da','Judith Slaying Holofernes','Nov 4',621]]},
+{id:'bcd1fb3a-ce91-487f-aab8-55c0c386dc2f',t:'The Case Against Me',p:'the-case-against-me',desk:'Comedy & Debate',h:'Milena Reyes, Ashton Hartley',n:14,cad:'Daily',pub:0,ep:'a48b567b-4e01-44b5-bb23-04921e0070af',et:'Who Gets Your Streaming Dollar?!',d:'Two friends argue both sides of a live question and follow the evidence.'},
+{id:'09482581-aab2-584c-b6d3-85bf78513782',t:'Dear Ea-Nasir',p:'dear-ea-nasir',desk:'History',h:'Eleanor Ashworth',n:8,cad:'Paused',pub:0,ep:'70916310-4c4f-4a0d-b19d-575814f2e25b',et:'Dear Ea-Nasir',d:'A deadpan documentary about great complaints from history, starting with the oldest one on record.',
+ eps:[['70916310-4c4f-4a0d-b19d-575814f2e25b','Dear Ea-Nasir','Sep 4',1179],['23a2b991-3d71-4330-aea0-10e3578acafd','The Complaint That Outlasted','Sep 18',1227],['e056fe5d-11f3-4a51-8459-ab53d3b1a6dc','The Complaint That Survived','Oct 2',1175],['6eb0fdeb-b718-480e-b5ce-7d818389d500','Chinese Merchant’s Plea','Oct 23',1047],['7accd9c5-433c-417e-ba65-3b640d4f48da','The Widow’s Petition','Oct 30',1190],['82b36087-e308-4689-8b48-9641fe9dce88','The Villein’s Record','Nov 6',1031]]},
+{id:'541a24b2-31d1-41fa-9db3-5de8991c1536',t:'Reply All, Except Perhaps for Mark',p:'reply-all-except-perhaps-for-mark',desk:'News & Tech',h:'Kai Thompson, Trent Winfrey',n:3,cad:'On demand',pub:0,ep:'8d8e3e2f-9b79-4eeb-97c9-1cda81b4e8d8',et:'Reply All, Except Perhaps for Mark',d:'Leaked tech-industry emails, read closely for what they reveal.',
+ eps:[['8d8e3e2f-9b79-4eeb-97c9-1cda81b4e8d8','Reply All, Except Perhaps for Mark','Nov 21',401],['4711786f-5d14-427e-b32b-a929909b807c','Half a Day, Full Calendar','Nov 22',424],['a43c84b6-f61d-4ab9-b7d9-1badd0732ccb','Reply All: Inbox Edition','Nov 22',418]]},
+{id:'fa5837ec-6b63-4396-be89-2af45c833f8e',t:'United 232: When Three Backups Failed',p:'united-232-when-three-backups-failed-together',desk:'History',h:'Mark Kessler',n:2,cad:'On demand',pub:0,ep:'47032082-45ce-43ce-80a7-5bc04d91cc10',et:'United 232 When Three Backups Failed Together',d:'One narrator reconstructs a famous aviation accident and the safety changes that followed.',
+ eps:[['47032082-45ce-43ce-80a7-5bc04d91cc10','United 232 When Three Backups Failed Together','Nov 21',1120],['11c74a42-bed4-4240-ba73-42ca04a453af','Learjet 60 November 2026 Record','Nov 21',920]]},
+{id:'0719ba6a-3a00-4ece-8194-08b8b530c6e9',t:'Kubrick, Ligeti, and the Monolith Sound',p:'kubrick-ligeti-and-the-monolith-sound',desk:'Film & Screen',h:'Ethan Pearce, Kaia Sloane',n:1,cad:'Special',pub:0,ep:'ad783def-63db-4e2d-960a-9592a025bbd5',et:'Kubrick, Ligeti, and the Monolith Sound',d:'How Ligeti’s avant-garde choral works became the sound of the monolith in 2001.'},
+{id:'aac3bcdc-3352-4324-859e-93565a0f0fdf',t:'The Engineering of GTA VI',p:'the-engineering-of-gta-vi',desk:'News & Tech',h:'Mateo Herrera, Derek Williams',n:1,cad:'Special',pub:1,ep:'ed662c34-886f-4167-8b69-6b77f95176ab',et:'Vice City in 33 Milliseconds',d:'One swerve through Vice City, traced through streaming, lighting, traffic AI and audio in a 33ms frame.'},
+{id:'f8e8c225-4ec7-456e-b966-8c88e87069ef',t:'The Check, Please',p:'the-check-please-a-great-ipo-in-a-terrible-week',desk:'News & Tech',h:'Renée Colton, Rohan Banerjee',n:1,cad:'Special',pub:1,ep:'67590f87-05db-490c-bf18-92bb18090f37',et:'A Great IPO in a Terrible Week',d:'Why a hot IPO couldn’t steady a volatile market week.'},
+{id:'bff33169-f215-487d-b72f-44de62393a9d',t:'Helgason: From Game Engine to Climate Ventures',p:'helgason-from-game-engine-to-climate-ventures',desk:'Founders',h:'Marcus Delgado, Mike Voss, Anjali Desai',n:1,cad:'Special',pub:0,ep:'611619ff-57f5-4b25-b2cf-dc4ae24c0de9',et:'Helgason: From Game Engine to Climate Ventures',d:'From co-founding Unity to backing climate and energy founders.'}
+];
+const stageOf=s=>s.n>=40?'Franchise':(s.cad==='Paused'&&s.n<40&&s.n>1)?'Paused':s.n<=3?'Pilot':'Series';
+// Seeded simulated stats
+const rng=seed=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+const sim=s=>{const r=rng(s.id);const base=Math.round((800+r()*2400)*Math.log2(s.n+2)*(s.cad.startsWith('Daily')?1.6:1)*(s.cad==='Paused'?.55:1));
+ const trend=Array.from({length:8},(_,i)=>Math.round(base*(.7+i*.05+r()*.18)));const wk=trend[7],prev=trend[6];
+ const ch=[['Nell app',40+r()*20],['Web embeds',10+r()*15],['Apple Podcasts',8+r()*10],['Spotify',8+r()*10],['YouTube',3+r()*8],['Newsletter',2+r()*5]];const tot=ch.reduce((a,c)=>a+c[1],0);ch.forEach(c=>c[1]=c[1]/tot*100);
+ const kids=s.desk==='Kids';const ag=kids?[['Under 13*',38],['13–17',22],['25–34 (parents)',24],['35–44 (parents)',16]]:[['18–24',8+r()*10],['25–34',26+r()*12],['35–44',20+r()*10],['45–54',10+r()*8],['55+',5+r()*8]];
+ const at=ag.reduce((a,c)=>a+c[1],0);ag.forEach(c=>c[1]=c[1]/at*100);
+ const geo=[['United States',38+r()*12],['Germany',10+r()*8],['United Kingdom',8+r()*6],['Sweden',4+r()*6],['India',3+r()*5]];
+ const comp=Math.round(52+r()*30);const follow=Math.round(18+r()*40*(s.n>3?1:.4));const mins=Math.round(6+r()*10);
+ return{wk,prev,trend,ch,ag,geo,comp,follow,mins,live:Math.round(wk/7/24*(1+r())),r,dev:[['Phone',58+r()*14],['Desktop',14+r()*8],['Car',8+r()*8],['Smart speaker',3+r()*5]]}};
+const ST={};S.forEach(s=>{s.stage=stageOf(s);ST[s.id]=sim(s)});
+const fmt=n=>n>=10000?(n/1000).toFixed(1)+'k':n.toLocaleString('en-US');
+const pct=(a,b)=>((a-b)/b*100);
+const link=s=>N+s.p;
+
+// Control wall: top 8 by weekly listens
+const wall=document.getElementById('wall');
+const top8=[...S].sort((a,b)=>ST[b.id].wk-ST[a.id].wk).slice(0,8);
+wall.innerHTML=top8.map(s=>{const on=s.cad!=='Paused';return`<div class="mon" data-id="${s.id}" tabindex="0" role="button" aria-label="Open ${esc(s.t)} on the show desk">
+ <span class="tally ${on?'':'off'}"><i></i>${on?'ON AIR':'STANDBY'}</span>${EMB(s.ep)}
+ <div><h4>${esc(s.t)}</h4><div class="meta">${esc(s.et)}</div><div class="live"><span data-live="${s.id}">${ST[s.id].live}</span> listening now</div>
+ <div class="eq" aria-hidden="true">${Array.from({length:14},(_,i)=>`<span style="animation-delay:${(i*137%900)/1000}s;${on?'':'animation:none;height:3px;background:#5d4a4a'}"></span>`).join('')}</div></div></div>`}).join('');
+wall.addEventListener('click',e=>{if(e.target.closest('iframe'))return;const m=e.target.closest('.mon');if(m){openDesk(m.dataset.id);location.hash='desk'}});
+wall.addEventListener('keydown',e=>{if(e.key==='Enter'){const m=e.target.closest('.mon');if(m){openDesk(m.dataset.id);location.hash='desk'}}});
+
+// KPIs
+const totalEps=S.reduce((a,s)=>a+s.n,0),wkAll=S.reduce((a,s)=>a+ST[s.id].wk,0),prevAll=S.reduce((a,s)=>a+ST[s.id].prev,0);
+const avgComp=Math.round(S.reduce((a,s)=>a+ST[s.id].comp,0)/S.length);
+const kp=document.getElementById('kpis');
+const renderK=live=>{kp.innerHTML=[[`100+`,'shows made on Nell','real'],[totalEps,'episodes across the slate','real'],[fmt(wkAll),'listens this week*',`${pct(wkAll,prevAll)>=0?'▲':'▼'} ${Math.abs(pct(wkAll,prevAll)).toFixed(1)}% vs last week`],[live,'listening right now*',''],[avgComp+'%','avg completion rate*','']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span>${k[2]&&k[2]!=='real'?`<em>${k[2]}</em>`:''}</div>`).join('')};
+
+// Live ticker
+const ck=document.getElementById('clock');
+const tick=()=>{let tot=0;S.forEach(s=>{const t=ST[s.id];t.live=Math.max(1,Math.round(t.live*(.96+Math.random()*.08)));tot+=t.live;const el=document.querySelector(`[data-live="${s.id}"]`);if(el)el.textContent=t.live});renderK(tot);
+ const d=new Date();ck.textContent='Master control · '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});if(cur){const nl=document.getElementById('nowLive');if(nl)nl.textContent=ST[cur].live}};
+
+// Slate
+const body=document.getElementById('slateBody');let filt='all',q='';
+const spark=t=>{const mx=Math.max(...t),mn=Math.min(...t);const pts=t.map((v,i)=>`${i*14},${28-(v-mn)/(mx-mn||1)*24}`).join(' ');return`<svg width="100" height="30" viewBox="0 0 100 30" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#b20000" stroke-width="2"/></svg>`};
+const renderSlate=()=>{body.innerHTML=S.filter(s=>(filt==='all'||s.stage===filt)&&(s.t+' '+s.h).toLowerCase().includes(q)).sort((a,b)=>b.n-a.n).map(s=>{const t=ST[s.id],c=pct(t.wk,t.prev);return`<tr><td>${EMB(s.ep)}</td><td><span class="tt" data-id="${s.id}" tabindex="0">${esc(s.t)}</span><br><small class="sim">${esc(s.h)}${s.pub?' · public':''}</small></td><td>${esc(s.desk)}</td><td><span class="stage s-${s.stage}">${s.stage}</span></td><td>${esc(s.cad)}</td><td class="n">${s.n}</td><td class="n">${fmt(t.wk)}</td><td class="n trend ${c>=0?'up':'dn'}">${c>=0?'+':''}${c.toFixed(1)}%</td><td>${spark(t.trend)}</td></tr>`}).join('')||'<tr><td colspan="9">No shows match.</td></tr>'};
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.toLowerCase();renderSlate()});
+document.querySelectorAll('#slate .chip').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('#slate .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSlate()}));
+body.addEventListener('click',e=>{const t=e.target.closest('.tt');if(t){openDesk(t.dataset.id);location.hash='desk'}});
+body.addEventListener('keydown',e=>{const t=e.target.closest('.tt');if(t&&e.key==='Enter'){openDesk(t.dataset.id);location.hash='desk'}});
+
+// Desk
+const pick=document.getElementById('pick');pick.innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.t)}</option>`).join('');
+let cur=null;
+const bars=(arr,el,suffix='%')=>{document.getElementById(el).innerHTML=arr.map(a=>`<div class="row"><span>${esc(a[0])}</span><span class="tr"><i style="width:${Math.min(100,a[1]/Math.max(...arr.map(x=>x[1]))*100)}%"></i></span><span class="v">${a[1].toFixed(0)}${suffix}</span></div>`).join('')};
+const liveSvg=document.getElementById('liveSvg'),retSvg=document.getElementById('retSvg');
+const drawLive=()=>{if(!cur)return;const t=ST[cur],r=rng(cur+'d'),W=liveSvg.clientWidth,H=liveSvg.clientHeight,p=28;
+ const pts=Array.from({length:25},(_,h)=>{const curve=.25+.75*Math.exp(-((h-8)**2)/10)+.6*Math.exp(-((h-18)**2)/8);return t.live*curve*(.85+r()*.3)});const mx=Math.max(...pts);
+ const X=i=>p+i*(W-p*2)/24,Y=v=>H-p-(v/mx)*(H-p*2);const path=pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+ const lbl=W<520?[0,12,24]:[0,6,12,18,24];
+ liveSvg.innerHTML=`<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b20000" stop-opacity=".35"/><stop offset="1" stop-color="#b20000" stop-opacity="0"/></linearGradient></defs>
+ <path d="${path}L${X(24)},${H-p}L${X(0)},${H-p}Z" fill="url(#lg)"/><path d="${path}" fill="none" stroke="#b20000" stroke-width="2.5"/>
+ <line x1="${p}" x2="${W-p}" y1="${H-p}" y2="${H-p}" stroke="currentColor" opacity=".25"/>
+ ${lbl.map(h=>`<text x="${X(h)}" y="${H-8}" font-size="12" fill="currentColor" opacity=".6" text-anchor="middle">${h===24?'now':h===0?'24h ago':`${24-h}h ago`}</text>`).join('')}
+ <text x="${X(8)}" y="${Y(pts[8])-10}" font-size="12" fill="currentColor" text-anchor="middle">morning drop</text>
+ <circle cx="${X(24)}" cy="${Y(pts[24])}" r="5" fill="#b20000"/>`};
+const drawRet=()=>{if(!cur)return;const t=ST[cur],s=S.find(x=>x.id===cur),W=retSvg.clientWidth,H=retSvg.clientHeight,p=30;const len=Math.max(6,Math.round((s.eps?.[0]?.[3]||600)/60));
+ const k=-Math.log(t.comp/100)/len;const pts=Array.from({length:len+1},(_,m)=>Math.max(t.comp,100*Math.exp(-k*m)-(m===1?6:0)));
+ const X=m=>p+m*(W-p*2)/len,Y=v=>H-p-(v/100)*(H-p*2);const path=pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+ const step=W<520?Math.ceil(len/3):Math.ceil(len/6);
+ retSvg.innerHTML=`${[0,50,100].map(v=>`<line x1="${p}" x2="${W-p}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/><text x="${p-6}" y="${Y(v)+4}" font-size="12" fill="currentColor" opacity=".6" text-anchor="end">${v}%</text>`).join('')}
+ <path d="${path}" fill="none" stroke="#b20000" stroke-width="2.5"/>${pts.map((v,i)=>i%step?'':`<text x="${X(i)}" y="${H-10}" font-size="12" fill="currentColor" opacity=".6" text-anchor="middle">${i}m</text>`).join('')}
+ <text x="${X(len)-4}" y="${Y(pts[len])-10}" font-size="13" font-weight="700" fill="#b20000" text-anchor="end">${t.comp}% finish</text>`;
+ document.getElementById('retNote').textContent=`The biggest drop is in minute one, when the cold open has to earn the listen. ${t.comp>=70?'This show holds people well: a renewal candidate.':'Below 70% completion, a showrunner would test a tighter opening.'}`};
+const lr=new ResizeObserver(drawLive);lr.observe(liveSvg);const rr=new ResizeObserver(drawRet);rr.observe(retSvg);
+const mmss=s=>s?`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`:'';
+function openDesk(id){cur=id;pick.value=id;const s=S.find(x=>x.id===id),t=ST[id];
+ document.getElementById('deskTitle').textContent=s.t;
+ document.getElementById('nowp').innerHTML=`${EMB(s.ep)}<div><b>${esc(s.et)}</b><p>${esc(s.h)}</p><p><span class="big" id="nowLive">${t.live}</span> listening now</p></div>`;
+ document.getElementById('minis').innerHTML=[[fmt(t.wk),'listens this week'],[t.comp+'%','completion'],[t.follow+'%','follow-through'],[t.mins+' min','avg listen']].map(m=>`<div class="mini"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+ bars(t.ch,'chan');bars(t.ag,'age');
+ document.getElementById('geo').innerHTML='';const g=document.getElementById('geo');g.innerHTML=t.geo.map(a=>`<div class="row"><span>${esc(a[0])}</span><span class="tr"><i style="width:${a[1]/t.geo[0][1]*100}%"></i></span><span class="v">${a[1].toFixed(0)}%</span></div>`).join('')+'<p class="sim" style="margin:12px 0 4px">Devices</p>'+t.dev.map(a=>`<div class="row"><span>${esc(a[0])}</span><span class="tr"><i style="width:${a[1]/t.dev[0][1]*100}%;background:var(--gold)"></i></span><span class="v">${a[1].toFixed(0)}%</span></div>`).join('');
+ document.getElementById('about').textContent=s.d;
+ document.getElementById('aboutMeta').innerHTML=`${esc(s.desk)} · ${s.stage} · ${s.n} episodes · ${esc(s.cad)} · ${s.pub?'Public':'Private'}<br><a href="${link(s)}" style="color:var(--red)">Open on Nell</a>`;
+ const eps=s.eps||[[s.ep,s.et,'Latest']];
+ document.getElementById('epsTitle').textContent=`Episodes (${eps.length} shown of ${s.n})`;
+ document.getElementById('eps').innerHTML=eps.map(e=>`<li>${EMB(e[0])}<div><b>${esc(e[1])}</b><small>${esc(e[2])}</small></div><span class="d">${mmss(e[3])}</span></li>`).join('');
+ drawLive();drawRet()}
+pick.addEventListener('change',()=>openDesk(pick.value));
+
+// Pitch board (suggested ideas, editable)
+const COLS=['Pitched','In development','Pilot','Greenlit'];
+const P0=[
+ {t:'How a Sound Works',l:'The How a Scene Works format pointed at film sound: one cue, one silence, one sound effect per episode.',tags:['Spin-off','Comps: How a Scene Works, Kubrick Ligeti'],c:3},
+ {t:'The Kubrick Files',l:'A limited series stitching the Kubrick specials (Ligeti, HAL, Barry Lyndon, the 2001 cut) into one arc.',tags:['Franchise','Existing IP: 4 shows'],c:2},
+ {t:'Worst of Everything: The Bracket',l:'64 "worsts" seeded March Madness style; listeners vote, hosts argue each round.',tags:['Format extension','82-ep library'],c:1},
+ {t:'Founder Files',l:'One weekly founder profile under one brand, rolling up the one-off founder episodes.',tags:['Consolidation','Comps: Helgason, Noah Shinn'],c:1},
+ {t:'Dragonfire for Classrooms',l:'Ten-minute good-news episodes timed for the school morning, with a teacher guide.',tags:['Kids','Partner: schools'],c:0},
+ {t:'Benchmarks, Explained',l:'Research Signal for non-researchers: what one AI leaderboard actually measures.',tags:['Spin-off','Audience: builders'],c:0},
+ {t:'Complaints Department',l:'Dear Ea-Nasir goes modern: famous customer complaints that changed a company.',tags:['Spin-off','Tone: deadpan'],c:0},
+ {t:'One Stop at a Time: World',l:'The LA city-guide format rolled out to Stockholm, Prague, Madeira and Paris.',tags:['Format sale','5 city shows exist'],c:2}];
+let P;try{P=JSON.parse(localStorage.getItem('wss-pitch'))||P0}catch(e){P=P0}
+const save=()=>{try{localStorage.setItem('wss-pitch',JSON.stringify(P))}catch(e){}};
+const board=document.getElementById('board');
+const renderBoard=()=>{board.innerHTML=COLS.map((c,ci)=>`<div class="col ${ci===3?'greenlit':''}"><h3>${c}<small>${P.filter(p=>p.c===ci).length}</small></h3>${P.map((p,i)=>p.c!==ci?'':`<div class="pc"><b>${esc(p.t)}</b><p>${esc(p.l)}</p><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="mv">${ci>0?`<button data-i="${i}" data-d="-1" aria-label="Move ${esc(p.t)} back">◀</button>`:''}${ci<3?`<button data-i="${i}" data-d="1" aria-label="Move ${esc(p.t)} forward">▶</button>`:''}<button data-i="${i}" data-d="x" aria-label="Drop ${esc(p.t)}">Drop</button></div></div>`).join('')}</div>`).join('')};
+board.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.dataset.d==='x')P.splice(i,1);else P[i].c+=+b.dataset.d;save();renderBoard()});
+document.getElementById('newp').addEventListener('submit',e=>{e.preventDefault();P.unshift({t:np1.value.trim(),l:np2.value.trim(),tags:['New pitch'],c:0});np1.value='';np2.value='';save();renderBoard()});
+const np1=document.getElementById('np1'),np2=document.getElementById('np2');
+
+// Studio 101 pipeline with real counts
+const cnt=st=>S.filter(s=>s.stage===st).length;
+document.getElementById('pipe').innerHTML=[['Pitch',P.filter(p=>p.c===0).length,'An idea and a logline'],['Development',P.filter(p=>p.c===1).length,'Format, hosts, sample'],['Pilot',cnt('Pilot'),'One episode to test'],['Series',cnt('Series'),'Ordered and running'],['Paused',cnt('Paused'),'Resting, not cancelled'],['Franchise',cnt('Franchise'),'Big enough to spin off']].map(x=>`<div class="st"><span class="k">${x[1]}</span><b>${x[0]}</b><p>${x[2]}</p></div>`).join('');
+
+// Vault (real show titles not on the slate)
+const V={'Film & Screen':['kubrick-hal-design-and-ai-legacy|Kubrick HAL Design and AI Legacy','barry-lyndon-candlelight-lens-magic|Barry Lyndon Candlelight Lens Magic','syd-mead-blade-runner-vision|Syd Mead Blade Runner Vision','schindler-s-list-storytelling-secrets|Schindler’s List Storytelling Secrets','schindler-s-list-craft-and-legacy|Schindler’s List: Craft and Legacy','hollywood-blacklist-career-fallout|Hollywood Blacklist Career Fallout','hollywood-blacklist-shattered-careers|Hollywood Blacklist Shattered Careers','casablanca-the-accidental-classic|Casablanca The Accidental Classic','bradbury-building-architecture-and-film|Bradbury Building Architecture and Film'],
+'News & Tech':['the-techmeme-daily-brief|The Techmeme Daily Brief','the-techmeme-morning-brief|The Techmeme Morning Brief','the-daily-techmeme-brief|The Daily TechMeme Brief (v1)','today-s-top-global-headlines|Today’s Top Global Headlines','los-angeles-today-breaking-news|Los Angeles Today Breaking News','election-shock-hits-ai-stocks|Election Shock Hits AI Stocks','ai-coding-swarms-and-their-bottlenecks|AI Coding Swarms and Their Bottlenecks','claude-ship-workflow-explained|Claude Ship Workflow Explained','ai-compute-surge-and-data-centers|AI Compute Surge and Data Centers','ai-training-creator-compensation-debate|AI Training Creator Compensation Debate','ai-redefining-design-roles|AI Redefining Design Roles','conference-networking-ai-debate|Conference Networking AI Debate','mumbai-s-tech-crossroads|Mumbai’s Tech Crossroads','nell-sports-desk|Nell Sports Desk','nerds-guide-to-youtube-growth|Nerds Guide to YouTube Growth'],
+'Founders & Companies':['casey-winters-and-superme-overview|Casey Winters and SuperMe','noah-shinn-and-instinct-ai|Noah Shinn and Instinct AI','gloria-b-uerlein-s-solo-gp-journey|Gloria Bäuerlein’s Solo GP Journey','faye-iosotaluno-from-strategy-to-tinder|Faye Iosotaluno: From Strategy to Tinder','reid-hoffman-beyond-greylock|Reid Hoffman Beyond Greylock','ryan-mcdermott-resolute-journey|Ryan McDermott Resolute Journey','alice-huang-and-megaspeed|Alice Huang and Megaspeed','coderabbit-deep-dive-for-a-mulqueen-meeting|CodeRabbit Deep Dive','blueyard-venture-firm-deep-dive|BlueYard Venture Firm Deep Dive','cellbricks-and-founder-alexander|Cellbricks and Founder Alexander','coco-robotics-delivery-robots|Coco Robotics Delivery Robots','pulselocker-origins-and-velilla|Pulselocker Origins and Velilla','united-talent-agency-evolution|United Talent Agency Evolution','from-merger-to-media-powerhouse|From Merger to Media Powerhouse','soho-house-from-caf-to-global-club|Soho House From Café to Global Club','seed-game-vision-unpacked|Seed Game Vision Unpacked','seed-game-vision-and-future|Seed Game Vision and Future','off-script-and-la-s-progressive-studios|Off Script and LA’s Progressive Studios'],
+'History':['goi-nia-cesium-catastrophe-explained|Goiânia Cesium Catastrophe Explained','d-b-cooper-hijacking-uncovered|D.B. Cooper Hijacking Uncovered','stalin-purge-against-party-and-army|Stalin Purge Against Party and Army','hamburg-origins-and-early-rise|Hamburg Origins and Early Rise','marshall-s-strategy-that-won-brown|Marshall’s Strategy That Won Brown','railroad-boom-and-bust|Railroad Boom and Bust','prague-through-the-ages|Prague Through the Ages','gaslighting-origins-unveiled|Gaslighting Origins Unveiled','ashe-s-1975-wimbledon-triumph|Ashe’s 1975 Wimbledon Triumph','graf-s-1988-golden-slam|Graf’s 1988 Golden Slam'],
+'Places & Food':['los-angeles-one-stop-at-a-time|Los Angeles, One Stop at a Time','la-through-local-eyes|LA Through Local Eyes','los-feliz-vibes-and-history|Los Feliz Vibes and History','la-bar-scene-2026-shift|LA Bar Scene 2026 Shift','echigo-sushi-la-story|Echigo Sushi LA Story','urban-light-lacma-transformation|Urban Light LACMA Transformation','solvang-danish-charm-explained|Solvang Danish Charm Explained','stockholm-club-showdown|Stockholm Club Showdown','stockholm-bar-crawl-with-hipster-flair|Stockholm Bar Crawl','archipelago-summer-showdown|Archipelago Summer Showdown','madeira-s-trendy-bars-and-eats|Madeira’s Trendy Bars and Eats','holbox-island-quiet-shores-to-tourist-haven|Holbox Island','paris-art-five-day-journey|Paris Art Five Day Journey','berlin-d-ner-origins-and-turkish-roots|Berlin Döner Origins','lemon-journey-across-worlds|Lemon Journey Across Worlds'],
+'Science & Ideas':['chicxulub-impact-unveiled|Chicxulub Impact Unveiled','dinosaur-life-through-fossils|Dinosaur Life Through Fossils','lightning-heat-makes-thunder|Lightning Heat Makes Thunder','brain-lateralization-myth-busted|Brain Lateralization Myth Busted','music-memory-connection|Music Memory Connection','media-theory-basics-explained|Media Theory Basics Explained','from-riddles-to-rubiks-cubes|From Riddles to Rubik’s Cubes','the-brothers-karamazov-chapter-by-chapter|The Brothers Karamazov, Chapter by Chapter'],
+'Art':['mystery-of-the-mona-lisa|Mystery of the Mona Lisa','van-gogh-final-years-journey|Van Gogh Final Years Journey','louvre-past-meets-present|Louvre Past Meets Present','graf-and-unfolded-design-dialogue|Graf and Unfolded Design Dialogue','nameless-dragon-imagined|Nameless Dragon Imagined']};
+document.getElementById('vaultList').innerHTML=Object.entries(V).map(([k,a])=>`<div><h3>${esc(k)} <small class="sim">${a.length}</small></h3>${a.map(x=>{const[p,t]=x.split('|');return`<a href="${N+p}">${esc(t)}</a>`}).join('')}</div>`).join('');
+
+// Paste real stats
+document.getElementById('applyPaste').addEventListener('click',()=>{const m=document.getElementById('pasteMsg');try{const o=JSON.parse(document.getElementById('paste').value);const t=ST[o.id];if(!t)throw 0;if(o.weekly>0){t.prev=t.wk;t.wk=+o.weekly;t.trend[7]=t.wk}if(o.completion>0)t.comp=+o.completion;renderSlate();openDesk(o.id);m.textContent='Applied.'}catch(e){m.textContent='Could not read that. Check the id and JSON.'}});
+
+renderSlate();renderBoard();openDesk(S[0].id);tick();setInterval(tick,2500);
+}
+</script>
+</body>
+</html>
